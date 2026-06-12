@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chhotu Maharaj® | Cine Restaurant / Cafe</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Poppins:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:       #CC1C1C;
+  --red-dark:  #9B0000;
+  --red-light: #FF3333;
+  --gold:      #FFD700;
+  --gold-dark: #C8A200;
+  --gold-light:#FFF176;
+  --cream:     #FFF8E7;
+  --black:     #0A0A0A;
+  --dark:      #1A0A0A;
+  --white:     #FFFFFF;
+  --gray:      #888;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:#111; }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius:3px; }
+
+/* ─── NAVBAR ─── */
+#mainNav {
+  background: rgba(10,0,0,0.97);
+  border-bottom: 2px solid var(--gold);
+  position: fixed; top:0; width:100%; z-index:9999;
+  transition: all .3s;
+}
+#mainNav .navbar-brand {
+  font-family: 'Cinzel Decorative', serif;
+  color: var(--gold) !important;
+  font-size: 1.1rem;
+  letter-spacing:1px;
+}
+#mainNav .nav-link {
+  color: var(--white) !important;
+  font-weight:500; font-size:.85rem;
+  padding: .5rem .8rem !important;
+  letter-spacing:.5px;
+  transition: color .2s;
+  position: relative;
+}
+#mainNav .nav-link::before {
+  content:''; position:absolute; bottom:0; left:50%; right:50%;
+  height:2px; background:var(--gold);
+  transition: left .2s, right .2s;
+}
+#mainNav .nav-link:hover { color: var(--gold) !important; }
+#mainNav .nav-link:hover::before { left:10%; right:10%; }
+#mainNav .nav-link:focus, .navbar-toggler:focus { box-shadow: none !important; outline: none !important; }
+.nav-cta {
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  color: var(--white) !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--gold) !important;
+  padding: .4rem 1rem !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: var(--black) !important; }
+
+/* ─── NAVBAR DROPDOWN ─── */
+.dropdown-menu-dark {
+  background: rgba(10,0,0,0.95);
+  border: none;
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+  border-radius: 0 0 8px 8px;
+}
+.dropdown-menu-dark .dropdown-item {
+  color: #aaa;
+  font-size: .85rem;
+  transition: .3s;
+  padding: .6rem 1.5rem;
+}
+.dropdown-menu-dark .dropdown-item:hover,
+.dropdown-menu-dark .dropdown-item:focus {
+  background: linear-gradient(90deg, rgba(255,215,0,0.15), transparent);
+  color: var(--gold);
+}
+@media (min-width: 992px) {
+  .navbar .dropdown:hover .dropdown-menu { display: block; margin-top: 0; }
+}
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  background: #000;
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+  padding-top: 76px;
+}
+.hero-slideshow {
+  position:absolute; inset:0; z-index:0; overflow:hidden;
+}
+.hero-slideshow::after {
+  content:''; position:absolute; inset:-50px;
+  background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1920&q=80');
+  background-size:cover; background-position:center;
+  animation:slideShow 24s infinite; opacity:0.35;
+}
+@keyframes slideShow {
+  0%, 20% { background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1920&q=80'); transform:scale(1); }
+  25%, 45% { background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80'); transform:scale(1.05); }
+  50%, 70% { background-image:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1920&q=80'); transform:scale(1.1); }
+  75%, 95% { background-image:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1920&q=80'); transform:scale(1.05); }
+  100% { background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1920&q=80'); transform:scale(1); }
+}
+.hero-overlay {
+  position:absolute; inset:0; z-index:1;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.9) 100%);
+}
+.hero-particles { position:absolute; inset:0; pointer-events:none; }
+.particle {
+  position:absolute; border-radius:50%;
+  animation: floatUp 6s infinite linear;
+  opacity:.5;
+}
+@keyframes floatUp {
+  0%   { transform:translateY(100vh) rotate(0deg); opacity:0; }
+  10%  { opacity:.6; }
+  90%  { opacity:.6; }
+  100% { transform:translateY(-100px) rotate(360deg); opacity:0; }
+}
+.hero-glow {
+  position:absolute; z-index:1;
+  width:600px; height:600px;
+  background: radial-gradient(circle, rgba(204,28,28,.25) 0%, transparent 70%);
+  border-radius:50%; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  animation: pulse 3s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.15)} }
+.hero-content { text-align:center; z-index:2; position:relative; }
+.hero-logo-img {
+  width:180px; height:auto;
+  filter: drop-shadow(0 0 30px rgba(204,28,28,.8));
+  animation: logoFloat 3s ease-in-out infinite;
+}
+@keyframes logoFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.hero-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  line-height:1.2;
+  margin-bottom:.5rem;
+}
+.hero-sub {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--red-light);
+  margin-bottom: 2rem;
+}
+.hero-badges {
+  display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+  margin-bottom:2rem;
+}
+.hero-badge {
+  background: rgba(255,215,0,.1);
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  padding: .4rem 1.2rem;
+  font-size: .8rem;
+  color: var(--gold);
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.btn-hero-primary {
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  border: 2px solid var(--gold);
+  color: var(--white);
+  padding: .8rem 2rem;
+  border-radius: 30px;
+  font-weight:700;
+  font-size:.9rem;
+  letter-spacing:1px;
+  text-decoration:none;
+  transition: all .3s;
+  display:inline-block;
+  margin:.3rem;
+  box-shadow: 0 4px 20px rgba(204,28,28,.4);
+}
+.btn-hero-primary:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--black);
+  box-shadow: 0 6px 25px rgba(255,215,0,.5);
+  transform: translateY(-2px);
+}
+.btn-hero-secondary {
+  background: transparent;
+  border: 2px solid var(--gold);
+  color: var(--gold);
+  padding: .8rem 2rem;
+  border-radius: 30px;
+  font-weight:600;
+  font-size:.9rem;
+  text-decoration:none;
+  transition: all .3s;
+  display:inline-block;
+  margin:.3rem;
+}
+.btn-hero-secondary:hover { background:var(--gold); color:var(--black); transform:translateY(-2px); }
+.hero-scroll { margin-top:2.5rem; }
+.scroll-indicator {
+  display:inline-block;
+  animation: bounce 2s infinite;
+  color: var(--gold);
+  font-size:1.5rem;
+}
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+/* ─── SECTION HEADERS ─── */
+.section-eyebrow {
+  font-size:.75rem; letter-spacing:4px; text-transform:uppercase;
+  color: var(--gold); font-weight:600; margin-bottom:.5rem;
+}
+.section-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  margin-bottom:.5rem;
+}
+.section-divider {
+  width:80px; height:3px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+  margin: 1rem auto;
+}
+
+/* ─── QUICK BOOKING ─── */
+#quickbook {
+  background: linear-gradient(135deg, #1a0000, #0d0000);
+  padding: 4rem 0;
+  border-top: 1px solid rgba(255,215,0,.2);
+  border-bottom: 1px solid rgba(255,215,0,.2);
+}
+.qbook-card {
+  background: linear-gradient(135deg, rgba(204,28,28,.15), rgba(0,0,0,.5));
+  border: 1px solid rgba(255,215,0,.3);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align:center;
+  transition: all .3s;
+  cursor:pointer;
+  position:relative; overflow:hidden;
+}
+.qbook-card::before {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(255,215,0,.05), transparent);
+  opacity:0; transition:.3s;
+}
+.qbook-card:hover { transform:translateY(-6px); border-color:var(--gold); box-shadow:0 12px 40px rgba(204,28,28,.3); }
+.qbook-card:hover::before { opacity:1; }
+.qbook-icon { font-size:3rem; margin-bottom:1rem; }
+.qbook-title { font-family:'Cinzel Decorative',serif; font-size:1rem; color:var(--gold); margin-bottom:.5rem; }
+.qbook-desc { font-size:.8rem; color:#aaa; margin-bottom:1.5rem; }
+.btn-book {
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  border: 1px solid var(--gold);
+  color: var(--white);
+  padding: .5rem 1.5rem;
+  border-radius: 20px;
+  font-size:.8rem; font-weight:600;
+  text-decoration:none; display:inline-block;
+  transition: all .3s;
+}
+.btn-book:hover { background:var(--gold); color:var(--black); }
+
+/* ─── CINEMA SECTION ─── */
+#cinema {
+  padding: 5rem 0;
+  background: radial-gradient(ellipse at top left, #1a0a0a, #000);
+}
+.movie-card {
+  background: #111;
+  border-radius: 12px; overflow:hidden;
+  border: 1px solid rgba(255,215,0,.2);
+  transition: all .3s;
+  position:relative;
+}
+.movie-card:hover { transform:scale(1.03); border-color:var(--gold); box-shadow:0 10px 30px rgba(204,28,28,.3); }
+.movie-poster {
+  width:100%; height:260px; object-fit:cover;
+  background: linear-gradient(135deg, #2a0a0a, #1a1a0a);
+  display:flex; align-items:center; justify-content:center;
+  font-size:4rem; color:rgba(255,215,0,.3);
+}
+.movie-poster-placeholder {
+  width:100%; height:260px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:4rem; position:relative;
+  overflow:hidden;
+}
+.movie-rating {
+  position:absolute; top:10px; right:10px;
+  background: var(--gold); color:var(--black);
+  padding:.2rem .6rem; border-radius:4px;
+  font-size:.75rem; font-weight:700;
+}
+.movie-badge {
+  position:absolute; top:10px; left:10px;
+  background: var(--red);
+  padding:.2rem .6rem; border-radius:4px;
+  font-size:.7rem; font-weight:700; text-transform:uppercase;
+}
+.movie-info { padding:1rem; }
+.movie-title { font-weight:700; color:var(--gold); margin-bottom:.3rem; }
+.movie-meta { font-size:.75rem; color:#888; margin-bottom:.5rem; }
+.movie-timing {
+  display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.8rem;
+}
+.timing-slot {
+  background: rgba(204,28,28,.2);
+  border: 1px solid rgba(204,28,28,.5);
+  color:var(--red-light);
+  padding:.2rem .6rem; border-radius:4px;
+  font-size:.72rem; font-weight:600; cursor:pointer;
+  transition: all .2s;
+}
+.timing-slot:hover { background:var(--red); color:var(--white); }
+.timing-slot.sold { background:rgba(0,0,0,.3); color:#555; border-color:#333; cursor:not-allowed; text-decoration:line-through; }
+.btn-tickets {
+  width:100%; background:linear-gradient(135deg,var(--red),var(--red-dark));
+  border:1px solid var(--gold); color:var(--white);
+  padding:.5rem; border-radius:8px; font-size:.8rem; font-weight:600;
+  cursor:pointer; transition:all .3s; text-decoration:none; display:block; text-align:center;
+}
+.btn-tickets:hover { background:var(--gold); color:var(--black); }
+
+/* SEAT MODAL */
+.seat-map { display:grid; gap:5px; margin:1rem auto; max-width:400px; }
+.seat-row { display:flex; gap:5px; justify-content:center; align-items:center; }
+.seat {
+  width:28px; height:22px; border-radius:4px 4px 0 0;
+  cursor:pointer; font-size:.55rem; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  transition: all .15s; border:none;
+}
+.seat.available { background:rgba(255,215,0,.2); border:1px solid var(--gold); color:var(--gold); }
+.seat.available:hover { background:var(--gold); color:var(--black); transform:scale(1.1); }
+.seat.selected { background:var(--red); color:var(--white); border:1px solid var(--red-light); }
+.seat.booked { background:#333; color:#555; cursor:not-allowed; border:1px solid #444; }
+.seat.premium { background:rgba(204,28,28,.2); border:1px solid var(--red); color:var(--red-light); }
+.seat.premium:hover { background:var(--red); color:var(--white); }
+.screen-bar {
+  width:80%; height:8px; margin:0 auto 1.5rem;
+  background:linear-gradient(90deg, transparent, rgba(255,215,0,.6), transparent);
+  border-radius:0 0 50% 50%; box-shadow:0 4px 20px rgba(255,215,0,.3);
+}
+.screen-label { text-align:center; font-size:.7rem; color:var(--gold); margin-bottom:1rem; letter-spacing:3px; }
+
+/* ─── FOOD COMBOS ─── */
+.combo-card {
+  background: rgba(204,28,28,.08);
+  border:1px solid rgba(204,28,28,.3);
+  border-radius:12px; padding:1.2rem;
+  text-align:center; transition:.3s;
+}
+.combo-card:hover { border-color:var(--gold); transform:translateY(-4px); }
+.combo-emoji { font-size:2.5rem; margin-bottom:.5rem; }
+.combo-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; border: 2px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.5); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.combo-card:hover .combo-img { transform: scale(1.1) rotate(5deg); }
+.combo-name { font-weight:700; color:var(--gold); font-size:.9rem; }
+.combo-price { color:var(--red-light); font-weight:700; font-size:1rem; }
+
+/* ─── RESTAURANT ─── */
+#restaurant {
+  padding:5rem 0;
+  background: radial-gradient(ellipse at bottom right, #1a0a00, #000);
+}
+.menu-category-tabs .nav-link {
+  color:#aaa; border:1px solid rgba(255,215,0,.2);
+  border-radius:25px; margin:.2rem; font-size:.8rem;
+  background: transparent; transition:.3s;
+}
+.menu-category-tabs .nav-link.active,
+.menu-category-tabs .nav-link:hover { background:var(--red); border-color:var(--red); color:var(--white) !important; }
+.menu-item-card {
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,215,0,.1);
+  border-radius:10px; padding:1rem;
+  display:flex; align-items:center; gap:1rem;
+  transition:.3s;
+}
+.menu-item-card:hover { border-color:rgba(255,215,0,.4); background:rgba(204,28,28,.08); }
+.menu-item-emoji { font-size:2rem; flex-shrink:0; }
+.menu-item-img { width: 65px; height: 65px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid rgba(255,215,0,0.3); box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.menu-item-card:hover .menu-item-img { transform: scale(1.15) rotate(-3deg); border-color: var(--gold); }
+.menu-item-info { flex:1; }
+.menu-item-name { font-weight:600; font-size:.9rem; color:var(--white); }
+.menu-item-desc { font-size:.75rem; color:#888; }
+.menu-item-price { color:var(--gold); font-weight:700; font-size:.95rem; white-space:nowrap; }
+.veg-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; }
+.veg { background:#2ecc71; }
+.nonveg { background:#e74c3c; }
+
+/* ─── BANQUET ─── */
+#banquet {
+  padding:5rem 0;
+  background: radial-gradient(ellipse at top right, #0a0a1a, #000);
+}
+.package-card {
+  background: linear-gradient(135deg, rgba(255,215,0,.05), rgba(204,28,28,.05));
+  border:1px solid rgba(255,215,0,.2);
+  border-radius:16px; padding:2rem;
+  text-align:center; transition:.3s;
+  position:relative; overflow:hidden;
+}
+.package-card.featured {
+  border-color:var(--gold);
+  box-shadow: 0 0 30px rgba(255,215,0,.15);
+}
+.package-card.featured::before {
+  content:'POPULAR';
+  position:absolute; top:15px; right:-20px;
+  background:var(--red); color:var(--white);
+  padding:.2rem 2rem; font-size:.65rem; font-weight:700;
+  transform:rotate(45deg); letter-spacing:2px;
+}
+.package-card:hover { transform:translateY(-6px); border-color:var(--gold); }
+.package-icon { font-size:3rem; margin-bottom:1rem; }
+.package-name { font-family:'Cinzel Decorative',serif; font-size:1rem; color:var(--gold); margin-bottom:.3rem; }
+.package-price { font-size:1.8rem; font-weight:800; color:var(--red-light); margin:.5rem 0; }
+.package-price span { font-size:.8rem; color:#888; font-weight:400; }
+.package-features { list-style:none; margin:1rem 0; text-align:left; }
+.package-features li { padding:.3rem 0; font-size:.8rem; color:#ccc; }
+.package-features li::before { content:'✓ '; color:var(--gold); font-weight:700; }
+
+/* ─── GALLERY ─── */
+#gallery {
+  padding:5rem 0;
+  background: #050505;
+}
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+  gap:8px;
+}
+.gallery-item {
+  aspect-ratio: 4/3;
+  border-radius:8px; overflow:hidden;
+  cursor:pointer; position:relative;
+  background:linear-gradient(135deg, #1a0a0a, #0a0a1a);
+  display:flex; align-items:center; justify-content:center;
+  font-size:3rem; transition:.3s;
+  border:1px solid rgba(255,215,0,.1);
+}
+.gallery-item:hover { transform:scale(1.02); border-color:var(--gold); box-shadow:0 4px 20px rgba(255,215,0,.2); }
+.gallery-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(0deg, rgba(0,0,0,.8), transparent);
+  opacity:0; transition:.3s;
+  display:flex; align-items:flex-end; padding:.8rem;
+}
+.gallery-item:hover .gallery-overlay { opacity:1; }
+.gallery-overlay-text { font-size:.75rem; color:var(--gold); font-weight:600; }
+
+/* ─── PRICING ─── */
+#pricing {
+  padding:5rem 0;
+  background: radial-gradient(ellipse at center, #1a0000, #000);
+}
+.price-table {
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,215,0,.15);
+  border-radius:12px; overflow:hidden;
+}
+.price-table-header {
+  background:linear-gradient(135deg, var(--red-dark), var(--red));
+  padding:1rem 1.5rem;
+  font-family:'Cinzel Decorative',serif;
+  color:var(--gold); font-size:1rem;
+}
+.price-row {
+  padding:.8rem 1.5rem;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:.85rem; transition:.2s;
+}
+.price-row:hover { background:rgba(255,215,0,.05); }
+.price-row:last-child { border-bottom:none; }
+.price-amt { color:var(--gold); font-weight:700; }
+
+/* ─── REVIEWS ─── */
+#reviews {
+  padding:5rem 0;
+  background:#050505;
+}
+.review-card {
+  background:linear-gradient(135deg, rgba(204,28,28,.08), rgba(255,215,0,.05));
+  border:1px solid rgba(255,215,0,.15);
+  border-radius:16px; padding:1.5rem;
+  transition:.3s;
+}
+.review-card:hover { border-color:rgba(255,215,0,.4); transform:translateY(-4px); }
+.review-stars { color:var(--gold); font-size:1.1rem; margin-bottom:.8rem; }
+.review-text { font-size:.85rem; color:#ccc; font-style:italic; margin-bottom:1rem; line-height:1.6; }
+.review-author { font-weight:600; color:var(--gold); font-size:.85rem; }
+.review-date { font-size:.72rem; color:#666; }
+.avatar {
+  width:40px; height:40px; border-radius:50%;
+  background:linear-gradient(135deg, var(--red), var(--gold));
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:.9rem; color:var(--white);
+  flex-shrink:0;
+}
+
+/* ─── CONTACT ─── */
+#contact {
+  padding:5rem 0;
+  background: radial-gradient(ellipse at bottom, #1a0000, #000);
+}
+.contact-card {
+  background:rgba(204,28,28,.08);
+  border:1px solid rgba(255,215,0,.2);
+  border-radius:12px; padding:1.5rem;
+  text-align:center; transition:.3s;
+}
+.contact-card:hover { border-color:var(--gold); transform:translateY(-4px); }
+.contact-icon { font-size:2.5rem; color:var(--gold); margin-bottom:.8rem; }
+.contact-label { font-size:.75rem; color:#888; text-transform:uppercase; letter-spacing:2px; margin-bottom:.3rem; }
+.contact-value { font-weight:600; color:var(--white); font-size:.9rem; }
+.contact-form .form-control,
+.contact-form .form-select {
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,215,0,.2);
+  color:var(--white); border-radius:8px;
+  padding:.7rem 1rem; font-size:.85rem;
+}
+.contact-form .form-control:focus,
+.contact-form .form-select:focus {
+  background:rgba(255,215,0,.05);
+  border-color:var(--gold);
+  box-shadow: 0 0 0 3px rgba(255,215,0,.1);
+  color:var(--white);
+}
+.contact-form option {
+  background: var(--black);
+  color: var(--white);
+}
+.contact-form .form-control::placeholder { color:#666; }
+.contact-form label { color:#aaa; font-size:.8rem; margin-bottom:.3rem; }
+.btn-submit {
+  background:linear-gradient(135deg, var(--red), var(--red-dark));
+  border:2px solid var(--gold); color:var(--white);
+  padding:.7rem 2.5rem; border-radius:25px;
+  font-weight:700; letter-spacing:1px; font-size:.85rem;
+  cursor:pointer; transition:all .3s;
+}
+.btn-submit:hover { background:var(--gold); color:var(--black); }
+.map-container {
+  border-radius:12px; overflow:hidden;
+  border:2px solid rgba(255,215,0,.3);
+  height:300px; background:rgba(255,255,255,.05);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.85rem; color:#888;
+}
+
+/* ─── FLOATING BUTTONS ─── */
+.float-btns {
+  position:fixed; bottom:20px; right:20px;
+  display:flex; flex-direction:column; gap:10px;
+  z-index:9999;
+}
+.float-btn {
+  width:52px; height:52px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.4rem; cursor:pointer; transition:all .3s;
+  text-decoration:none; border:2px solid var(--gold);
+  box-shadow:0 4px 15px rgba(0,0,0,.4);
+}
+.float-wa { background:#25D366; }
+.float-wa:hover { transform:scale(1.1); background:#128c7e; }
+.float-call { background:var(--red); color:var(--white); }
+.float-call:hover { transform:scale(1.1); background:var(--red-dark); }
+.float-top { background:rgba(0,0,0,.8); color:var(--gold); }
+.float-top:hover { background:var(--gold); color:var(--black); transform:scale(1.1); }
+
+/* ─── OFFER TICKER ─── */
+.offer-ticker {
+  background:linear-gradient(135deg, var(--red), var(--red-dark));
+  border-bottom:1px solid var(--gold);
+  overflow:hidden; height:36px;
+  display:flex; align-items:center;
+  position:fixed; top:76px; width:100%; z-index:9998;
+}
+.ticker-content {
+  white-space:nowrap;
+  animation: ticker 30s linear infinite;
+  font-size:.78rem; font-weight:600; color:var(--gold);
+  letter-spacing:.5px;
+}
+@keyframes ticker { 0%{transform:translateX(100vw)} 100%{transform:translateX(-100%)} }
+
+/* ─── MODAL ─── */
+.modal-content {
+  background:#111;
+  border:1px solid rgba(255,215,0,.3);
+  color:var(--white);
+}
+.modal-header { border-bottom:1px solid rgba(255,215,0,.2); }
+.modal-footer { border-top:1px solid rgba(255,215,0,.2); }
+.modal-title { color:var(--gold); font-family:'Cinzel Decorative',serif; font-size:1rem; }
+.btn-close-modal {
+  background:none; border:none; color:var(--gold);
+  font-size:1.3rem; cursor:pointer; line-height:1;
+}
+.seat-legend { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; margin:.8rem 0; font-size:.72rem; }
+.legend-item { display:flex; align-items:center; gap:.3rem; }
+.legend-box { width:16px; height:14px; border-radius:3px 3px 0 0; }
+
+/* ─── FOOTER ─── */
+footer {
+  background:#050000;
+  border-top:2px solid var(--gold);
+  padding:3rem 0 1rem;
+}
+footer .footer-logo { font-family:'Cinzel Decorative',serif; font-size:1.4rem; color:var(--gold); }
+footer .footer-tagline { font-family:'Dancing Script',cursive; color:var(--red-light); font-size:1rem; }
+footer h6 { color:var(--gold); font-size:.8rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:1rem; }
+footer a { color:#aaa; text-decoration:none; font-size:.82rem; transition:.2s; display:block; padding:.15rem 0; }
+footer a:hover { color:var(--gold); }
+footer .social-icon {
+  width:36px; height:36px; border-radius:50%;
+  border:1px solid rgba(255,215,0,.3);
+  display:inline-flex; align-items:center; justify-content:center;
+  color:var(--gold); transition:.3s; font-size:.9rem;
+  text-decoration:none;
+}
+footer .social-icon:hover { background:var(--gold); color:var(--black); border-color:var(--gold); }
+.footer-bottom { border-top:1px solid rgba(255,215,0,.1); margin-top:2rem; padding-top:1rem; text-align:center; font-size:.75rem; color:#555; }
+
+/* ─── ANIMATIONS ─── */
+.fade-in-up { opacity:0; transform:translateY(30px); transition:all .6s ease; }
+.fade-in-up.visible { opacity:1; transform:translateY(0); }
+.scale-in { opacity:0; transform:scale(.9); transition:all .5s ease; }
+.scale-in.visible { opacity:1; transform:scale(1); }
+
+/* ─── TABS CONTENT ─── */
+.tab-pane .cinema-tab-content { display:none; }
+.tab-pane.active .cinema-tab-content { display:block; }
+
+/* ─── OFFER CARDS ─── */
+.offer-card {
+  background:linear-gradient(135deg, rgba(204,28,28,.15), rgba(255,215,0,.05));
+  border:1px solid rgba(255,215,0,.25);
+  border-radius:12px; padding:1.5rem;
+  position:relative; overflow:hidden;
+  transition:.3s;
+}
+.offer-card:hover { transform:translateY(-4px); border-color:var(--gold); }
+.offer-card::before {
+  content:''; position:absolute; top:-50%; right:-50%;
+  width:200%; height:200%;
+  background: conic-gradient(from 0deg, transparent 0%, rgba(255,215,0,.03) 50%, transparent 100%);
+  animation: rotate 10s linear infinite;
+}
+@keyframes rotate { to{transform:rotate(360deg)} }
+.offer-percent {
+  font-size:3rem; font-weight:900;
+  background:linear-gradient(135deg, var(--gold), var(--red-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.offer-title { font-family:'Cinzel Decorative',serif; color:var(--gold); font-size:.9rem; margin:.3rem 0; }
+.offer-desc { font-size:.78rem; color:#aaa; }
+.coupon-code {
+  background:rgba(255,215,0,.1); border:1px dashed var(--gold);
+  border-radius:6px; padding:.3rem .8rem;
+  font-size:.75rem; color:var(--gold); font-weight:700;
+  letter-spacing:2px; margin-top:.5rem; display:inline-block;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width:768px) {
+  .hero-logo-img { width:130px; }
+  .movie-poster-placeholder { height:200px; }
+  .gallery-grid { grid-template-columns:repeat(2,1fr); }
+  .float-btn { width:44px; height:44px; font-size:1.1rem; }
+  .seat { width:22px; height:18px; font-size:.45rem; }
+  .offer-ticker { top:66px; }
+}
+
+.tier-badge {
+  display:inline-block;
+  padding:.3rem 1rem; border-radius:20px;
+  font-size:.7rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.silver-badge { background:rgba(192,192,192,.2); border:1px solid #c0c0c0; color:#c0c0c0; }
+.gold-badge { background:rgba(255,215,0,.2); border:1px solid var(--gold); color:var(--gold); }
+.platinum-badge { background:rgba(229,228,226,.2); border:1px solid #e5e4e2; color:#e5e4e2; }
+
+/* ─── CALENDAR ─── */
+.event-cal-item {
+  display:flex; gap:1rem; align-items:center;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,215,0,.1);
+  border-radius:10px; padding:.8rem 1rem;
+  margin-bottom:.5rem; transition:.3s;
+}
+.event-cal-item:hover { border-color:rgba(255,215,0,.4); background:rgba(204,28,28,.08); }
+.event-date-box {
+  min-width:50px; text-align:center;
+  background:linear-gradient(135deg, var(--red), var(--red-dark));
+  border-radius:8px; padding:.4rem;
+}
+.event-date-day { font-size:1.4rem; font-weight:800; color:var(--white); line-height:1; }
+.event-date-month { font-size:.6rem; color:var(--gold); text-transform:uppercase; }
+.event-info-title { font-weight:600; font-size:.85rem; color:var(--white); }
+.event-info-detail { font-size:.72rem; color:#888; }
+.event-type-badge {
+  margin-left:auto; padding:.2rem .6rem; border-radius:4px;
+  font-size:.65rem; font-weight:600; text-transform:uppercase; white-space:nowrap;
+}
+.badge-cinema { background:rgba(204,28,28,.3); color:var(--red-light); }
+.badge-event { background:rgba(255,215,0,.2); color:var(--gold); }
+.badge-party { background:rgba(46,204,113,.2); color:#2ecc71; }
+
+/* ─── ABOUT US ─── */
+#about { padding:5rem 0; background:#080303; }
+.stat-box { text-align:center; padding:1.5rem; border:1px solid rgba(255,215,0,.15); border-radius:12px; background:rgba(255,255,255,.02); transition:.3s; }
+.stat-box:hover { border-color:var(--gold); transform:translateY(-5px); background:rgba(204,28,28,.05); }
+.stat-num { font-family:'Cinzel Decorative',serif; font-size:2.5rem; color:var(--gold); }
+.stat-label { font-size:.85rem; color:#aaa; text-transform:uppercase; letter-spacing:1px; }
+
+/* ─── FAQ ─── */
+#faq { padding:5rem 0; background:radial-gradient(ellipse at center,#1a0a0a,#000); }
+.accordion-item { background:transparent; border:1px solid rgba(255,215,0,.2); margin-bottom:1rem; border-radius:8px !important; overflow:hidden; }
+.accordion-button { background:rgba(204,28,28,.05); color:var(--white); font-weight:600; box-shadow:none !important; }
+.accordion-button:not(.collapsed) { background:rgba(204,28,28,.2); color:var(--gold); border-bottom:1px solid rgba(255,215,0,.2); }
+.accordion-button::after { filter:invert(1) grayscale(100%) brightness(200%); }
+.accordion-button:not(.collapsed)::after { filter:sepia(100%) hue-rotate(5deg) saturate(500%); }
+.accordion-body { background:rgba(0,0,0,.6); color:#ccc; font-size:.85rem; line-height:1.6; }
+
+/* ─── NEWSLETTER ─── */
+.newsletter-box { background:linear-gradient(135deg,rgba(204,28,28,.4),rgba(0,0,0,.9)),url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1000&q=80') center/cover; padding:4rem 2rem; border-radius:20px; border:1px solid rgba(255,215,0,.3); text-align:center; margin:2rem auto 5rem; max-width:1000px; position:relative; overflow:hidden; }
+.newsletter-box::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,.65); z-index:0; }
+.newsletter-content { position:relative; z-index:1; }
+.newsletter-input { background:rgba(255,255,255,.1); border:1px solid rgba(255,215,0,.3); color:white; border-radius:30px 0 0 30px; padding:.8rem 1.5rem; }
+.newsletter-input:focus { background:rgba(255,255,255,.15); border-color:var(--gold); color:white; }
+.newsletter-input::placeholder { color:#aaa; }
+.newsletter-btn { background:var(--gold); color:var(--black); border:1px solid var(--gold); border-radius:0 30px 30px 0; padding:.8rem 1.5rem; font-weight:700; transition:.3s; }
+.newsletter-btn:hover { background:var(--red); color:white; border-color:var(--red); }
+
+/* ─── MASCOT ANIMATION ─── */
+@keyframes mascotBounce { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-15px); } }
+.mascot-img { animation: mascotBounce 3s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- ─── OFFER TICKER ─── -->
+<div class="offer-ticker">
+  <div class="ticker-content">
+    🎬 NOW SHOWING: Blockbuster Hits Every Weekend! &nbsp;&nbsp;🍽️ Grand Thali Special — ₹199 Only! &nbsp;&nbsp;🎉 Banquet Bookings Open — Call Now! &nbsp;&nbsp;🎟️ Book 4 Tickets Get 1 FREE — Use Code: CM4FREE &nbsp;&nbsp;🍕 Cinema Food Combo Starting ₹149 &nbsp;&nbsp;💍 Wedding Package — Book Now, Pay Later! &nbsp;&nbsp;🎂 Birthday Hall Packages Starting ₹8,000 &nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+      <img src="image/logo.png" alt="Chhotu Maharaj" height="60" style="border-radius:4px">
+      <div class="d-none d-md-flex flex-column">
+        <span style="font-size:1.3rem; font-weight:700; letter-spacing:1px; line-height:1;">Chhotu Maharaj®</span>
+        <span style="font-size:0.7rem; font-weight:500; letter-spacing:3px; color:#ccc; font-family:'Poppins', sans-serif; margin-top:4px;">KAUSHAMBI</span>
+      </div>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list" style="color:var(--gold);font-size:1.5rem"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#cinema" id="cinemaDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-film me-1"></i>Cinema</a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="cinemaDrop">
+            <li><a class="dropdown-item" href="#cinema" onclick="document.querySelector('[data-tab=\'nowshowing\']').click()">Now Showing</a></li>
+            <li><a class="dropdown-item" href="#cinema" onclick="document.querySelector('[data-tab=\'upcoming\']').click()">Upcoming</a></li>
+            <li><a class="dropdown-item" href="#cinema" onclick="document.querySelector('[data-tab=\'combos\']').click()">Food Combos</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#restaurant" id="restDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-egg-fried me-1"></i>Restaurant</a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="restDrop">
+            <li><a class="dropdown-item" href="#restaurant">Menu</a></li>
+            <li><a class="dropdown-item" href="javascript:void(0)" onclick="openTableModal()">Table Reservation</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#banquet" id="banqDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-balloon-heart me-1"></i>Banquet</a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="banqDrop">
+            <li><a class="dropdown-item" href="#banquet">Banquet Halls</a></li>
+            <li><a class="dropdown-item" href="#banquet">Event Packages</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#gallery"><i class="bi bi-images me-1"></i>Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing"><i class="bi bi-tag me-1"></i>Pricing</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="moreDrop" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-three-dots me-1"></i>More</a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="moreDrop">
+            <li><a class="dropdown-item" href="#about">About Us</a></li>
+            <li><a class="dropdown-item" href="#faq">FAQs</a></li>
+            <li><a class="dropdown-item" href="#events">Event Calendar</a></li>
+            <li><a class="dropdown-item" href="#reviews">Reviews</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link nav-cta" href="#contact"><i class="bi bi-telephone me-1"></i>Book Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-slideshow"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-particles" id="particleContainer" style="z-index:1"></div>
+  <div class="hero-glow" style="z-index:1"></div>
+  <div class="hero-content container px-3" style="z-index:2">
+    <div class="mb-3">
+      <img src="image/logo.png" alt="Chhotu Maharaj Logo" class="hero-logo-img" style="border-radius:50%; object-fit:cover; border:2px solid var(--gold);">
+    </div>
+    <h1 class="hero-title">Chhotu Maharaj®</h1>
+    <p class="hero-sub">Cine Restaurant / Cafe</p>
+    <div class="hero-badges">
+      <span class="hero-badge"><i class="bi bi-film me-1"></i>Cinema Hall</span>
+      <span class="hero-badge"><i class="bi bi-cup-hot me-1"></i>Restaurant</span>
+      <span class="hero-badge"><i class="bi bi-balloon-heart me-1"></i>Banquet Hall</span>
+    </div>
+    <div>
+      <a href="javascript:void(0)" onclick="openSeatModal('Simba Rising', '10:30 AM')" class="btn-hero-primary"><i class="bi bi-ticket-perforated me-2"></i>Book Movie Ticket</a>
+      <a href="javascript:void(0)" onclick="openTableModal()" class="btn-hero-secondary"><i class="bi bi-calendar-check me-2"></i>Reserve Table</a>
+    </div>
+    <div class="hero-scroll">
+      <i class="bi bi-chevron-double-down scroll-indicator"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ─── QUICK BOOKING ─── -->
+<section id="quickbook">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">Quick Access</div>
+      <h2 class="section-title">Book in Seconds</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4 fade-in-up">
+        <div class="qbook-card" style="background: linear-gradient(to bottom, rgba(204,28,28,0.4), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=80') center/cover" onclick="openSeatModal('Simba Rising', '10:30 AM')">
+          <div class="qbook-icon">🎬</div>
+          <div class="qbook-title">Movie Tickets</div>
+          <div class="qbook-desc">Choose your show, pick your seats & enjoy blockbusters on the big screen</div>
+          <a href="javascript:void(0)" onclick="openSeatModal('Simba Rising', '10:30 AM'); event.stopPropagation();" class="btn-book">Book Tickets →</a>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="qbook-card" style="background: linear-gradient(to bottom, rgba(204,28,28,0.4), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&q=80') center/cover" onclick="openTableModal()">
+          <div class="qbook-icon">🍽️</div>
+          <div class="qbook-title">Table Reservation</div>
+          <div class="qbook-desc">Reserve your dining experience — fine flavors, royal ambiance, memorable meals</div>
+          <a href="javascript:void(0)" onclick="openTableModal(); event.stopPropagation();" class="btn-book">Reserve Table →</a>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="qbook-card" style="background: linear-gradient(to bottom, rgba(204,28,28,0.4), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80') center/cover" onclick="openBanquetModal()">
+          <div class="qbook-icon">🎉</div>
+          <div class="qbook-title">Banquet Booking</div>
+          <div class="qbook-desc">Weddings, birthdays, corporate events — we make every celebration royal</div>
+          <a href="javascript:void(0)" onclick="openBanquetModal(); event.stopPropagation();" class="btn-book">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SPECIAL OFFERS ─── -->
+<section id="offers" style="padding:5rem 0; background:#060000;">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">Limited Time</div>
+      <h2 class="section-title">Hot Offers 🔥</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="offer-card">
+          <div class="offer-percent">20%</div>
+          <div class="offer-title">Cinema Combo</div>
+          <div class="offer-desc">Ticket + Popcorn + Cold Drink</div>
+          <div class="coupon-code">COMBO20</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="offer-card">
+          <div class="offer-percent">₹99</div>
+          <div class="offer-title">Monday Special</div>
+          <div class="offer-desc">All movie tickets every Monday</div>
+          <div class="coupon-code">MON99</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="offer-card">
+          <div class="offer-percent">30%</div>
+          <div class="offer-title">Group Dining</div>
+          <div class="offer-desc">Tables of 6 or more get flat 30% off</div>
+          <div class="coupon-code">GROUP30</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="offer-card">
+          <div class="offer-percent">FREE</div>
+          <div class="offer-title">Birthday Cake</div>
+          <div class="offer-desc">Complimentary cake on your birthday</div>
+          <div class="coupon-code">BDAY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT US ─── -->
+<section id="about">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6 fade-in-up">
+        <div class="section-eyebrow">👑 The Royal Legacy</div>
+        <h2 class="section-title" style="text-align:left; margin-bottom:1rem">Experience the Grandeur of Chhotu Maharaj</h2>
+        <p style="color:#aaa; font-size:.9rem; line-height:1.7; margin-bottom:1.5rem">
+          Step into a world where entertainment meets culinary excellence. At Chhotu Maharaj, we have redefined the art of celebration. Whether you are enjoying a blockbuster movie in our state-of-the-art cinema, relishing royal flavors in our fine-dining restaurant, or hosting an unforgettable event in our banquet hall, we ensure every moment is magical.
+        </p>
+        <div class="row g-3 mt-2">
+          <div class="col-6">
+            <div class="stat-box">
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Years Legacy</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="stat-box">
+              <div class="stat-num">50k+</div>
+              <div class="stat-label">Happy Guests</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-in-up">
+        <div style="position:relative; padding:2rem">
+          <img src="image/logo.png" alt="Chhotu Maharaj" class="mascot-img" style="width:100%; max-width:400px; display:block; margin:0 auto; border-radius:12px; border:2px solid var(--gold); box-shadow:0 10px 40px rgba(255,215,0,.2); background:#000;">
+          <div style="position:absolute; bottom:0; right:0; background:linear-gradient(135deg,var(--red),var(--red-dark)); padding:1rem 2rem; border-radius:12px; border:2px solid var(--gold); color:white; font-weight:bold; box-shadow:0 5px 20px rgba(0,0,0,.5);">
+            ✨ 100% Premium Quality
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CINEMA SECTION ─── -->
+<section id="cinema">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">🎬 Big Screen Experience</div>
+      <h2 class="section-title">Cinema Hall</h2>
+      <div class="section-divider"></div>
+      <p class="text-muted" style="font-size:.85rem">Dolby Sound • 4K Projection • Recliner Seats • Premium Experience</p>
+    </div>
+
+    <!-- Cinema Tabs -->
+    <ul class="nav nav-pills justify-content-center mb-4 gap-2" id="cinemaTabs">
+      <li class="nav-item"><a class="nav-link active" style="background:var(--red);border:1px solid var(--gold);font-size:.8rem" href="#nowshowing" data-tab="nowshowing">Now Showing</a></li>
+      <li class="nav-item"><a class="nav-link" style="background:transparent;border:1px solid rgba(255,215,0,.3);color:#aaa;font-size:.8rem" href="#upcoming" data-tab="upcoming">Upcoming</a></li>
+      <li class="nav-item"><a class="nav-link" style="background:transparent;border:1px solid rgba(255,215,0,.3);color:#aaa;font-size:.8rem" href="#combos" data-tab="combos">Food Combos</a></li>
+    </ul>
+
+    <!-- Now Showing -->
+    <div id="nowshowing" class="cinema-tab-pane active">
+      <div class="row g-3">
+        <!-- Movie 1 -->
+        <div class="col-md-3 col-sm-6 fade-in-up">
+          <div class="movie-card">
+            <div class="movie-poster-placeholder" style="background:linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80') center/cover">
+              <div style="text-align:center; z-index:2">
+                <div style="font-size:3rem; text-shadow: 0 2px 10px rgba(0,0,0,0.8)">🦁</div>
+                <div style="font-size:.7rem;color:var(--gold);margin-top:.3rem;font-weight:bold;text-shadow: 0 2px 5px #000">ACTION</div>
+              </div>
+              <div class="movie-rating">8.5</div>
+              <div class="movie-badge">NEW</div>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">Simba Rising</div>
+              <div class="movie-meta">Hindi • 2h 24m • Action/Drama</div>
+              <div class="movie-timing">
+                <span class="timing-slot">10:30 AM</span>
+                <span class="timing-slot">2:00 PM</span>
+                <span class="timing-slot sold">5:30 PM</span>
+                <span class="timing-slot">9:00 PM</span>
+              </div>
+              <button class="btn-tickets" onclick="openSeatModal('Simba Rising', '10:30 AM')">🎟 Select Seats</button>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 2 -->
+        <div class="col-md-3 col-sm-6 fade-in-up">
+          <div class="movie-card">
+            <div class="movie-poster-placeholder" style="background:linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=500&q=80') center/cover">
+              <div style="text-align:center; z-index:2">
+                <div style="font-size:3rem; text-shadow: 0 2px 10px rgba(0,0,0,0.8)">💘</div>
+                <div style="font-size:.7rem;color:var(--gold);margin-top:.3rem;font-weight:bold;text-shadow: 0 2px 5px #000">ROMANCE</div>
+              </div>
+              <div class="movie-rating">7.9</div>
+              <div class="movie-badge" style="background:var(--gold);color:var(--black)">HIT</div>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">Dil Ka Raaja</div>
+              <div class="movie-meta">Hindi • 2h 08m • Romance</div>
+              <div class="movie-timing">
+                <span class="timing-slot sold">11:00 AM</span>
+                <span class="timing-slot">3:30 PM</span>
+                <span class="timing-slot">7:00 PM</span>
+                <span class="timing-slot sold">10:30 PM</span>
+              </div>
+              <button class="btn-tickets" onclick="openSeatModal('Dil Ka Raaja', '3:30 PM')">🎟 Select Seats</button>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 3 -->
+        <div class="col-md-3 col-sm-6 fade-in-up">
+          <div class="movie-card">
+            <div class="movie-poster-placeholder" style="background:linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?w=500&q=80') center/cover">
+              <div style="text-align:center; z-index:2">
+                <div style="font-size:3rem; text-shadow: 0 2px 10px rgba(0,0,0,0.8)">🔮</div>
+                <div style="font-size:.7rem;color:var(--gold);margin-top:.3rem;font-weight:bold;text-shadow: 0 2px 5px #000">THRILLER</div>
+              </div>
+              <div class="movie-rating">9.1</div>
+              <div class="movie-badge">SUPER HIT</div>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">Raaz Mahal</div>
+              <div class="movie-meta">Hindi • 2h 35m • Thriller/Mystery</div>
+              <div class="movie-timing">
+                <span class="timing-slot">9:00 AM</span>
+                <span class="timing-slot sold">1:00 PM</span>
+                <span class="timing-slot">4:30 PM</span>
+                <span class="timing-slot">8:00 PM</span>
+              </div>
+              <button class="btn-tickets" onclick="openSeatModal('Raaz Mahal', '4:30 PM')">🎟 Select Seats</button>
+            </div>
+          </div>
+        </div>
+        <!-- Movie 4 -->
+        <div class="col-md-3 col-sm-6 fade-in-up">
+          <div class="movie-card">
+            <div class="movie-poster-placeholder" style="background:linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?w=500&q=80') center/cover">
+              <div style="text-align:center; z-index:2">
+                <div style="font-size:3rem; text-shadow: 0 2px 10px rgba(0,0,0,0.8)">⚡</div>
+                <div style="font-size:.7rem;color:var(--gold);margin-top:.3rem;font-weight:bold;text-shadow: 0 2px 5px #000">SCI-FI</div>
+              </div>
+              <div class="movie-rating">8.3</div>
+              <div class="movie-badge">4DX</div>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">Tufan 2080</div>
+              <div class="movie-meta">Hindi • 2h 42m • Sci-Fi/Action</div>
+              <div class="movie-timing">
+                <span class="timing-slot">11:30 AM</span>
+                <span class="timing-slot">3:00 PM</span>
+                <span class="timing-slot">6:30 PM</span>
+                <span class="timing-slot">10:00 PM</span>
+              </div>
+              <button class="btn-tickets" onclick="openSeatModal('Tufan 2080', '6:30 PM')">🎟 Select Seats</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming -->
+    <div id="upcoming" class="cinema-tab-pane" style="display:none">
+      <div class="row g-3">
+        <div class="col-md-3 col-sm-6 fade-in-up" style="opacity:1;transform:none">
+          <div class="movie-card" style="opacity:.85">
+            <div class="movie-poster-placeholder" style="background:linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1599839619722-39751411ea63?w=500&q=80') center/cover">
+              <div style="text-align:center; z-index:2">
+                <div style="font-size:3rem; text-shadow: 0 2px 10px rgba(0,0,0,0.8)">🏹</div>
+                <div style="font-size:.7rem;color:var(--gold);margin-top:.3rem;font-weight:bold;text-shadow: 0 2px 5px #000">PERIOD DRAMA</div>
+              </div>
+              <div class="movie-badge" style="background:rgba(255,215,0,.2);color:var(--gold);border:1px solid var(--gold)">RELEASING</div>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">Maharana</div>
+              <div class="movie-meta">Hindi • Releasing 20 June 2026</div>
+              <div class="movie-timing">
+                <span style="color:#888;font-size:.75rem">🗓 Advance Booking Soon</span>
+              </div>
+              <button class="btn-tickets" style="background:rgba(255,215,0,.1);border-color:var(--gold);color:var(--gold)" onclick="showNotifyModal()">🔔 Notify Me</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 fade-in-up" style="opacity:1;transform:none">
+          <div class="movie-card" style="opacity:.85">
+            <div class="movie-poster-placeholder" style="background:linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1518098268026-4e89f1a2cd8e?w=500&q=80') center/cover">
+              <div style="text-align:center; z-index:2">
+                <div style="font-size:3rem; text-shadow: 0 2px 10px rgba(0,0,0,0.8)">🌊</div>
+                <div style="font-size:.7rem;color:var(--gold);margin-top:.3rem;font-weight:bold;text-shadow: 0 2px 5px #000">ADVENTURE</div>
+              </div>
+              <div class="movie-badge" style="background:rgba(255,215,0,.2);color:var(--gold);border:1px solid var(--gold)">RELEASING</div>
+            </div>
+            <div class="movie-info">
+              <div class="movie-title">Samudra</div>
+              <div class="movie-meta">Hindi • Releasing 4 July 2026</div>
+              <div class="movie-timing">
+                <span style="color:#888;font-size:.75rem">🗓 Advance Booking Soon</span>
+              </div>
+              <button class="btn-tickets" style="background:rgba(255,215,0,.1);border-color:var(--gold);color:var(--gold)" onclick="showNotifyModal()">🔔 Notify Me</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Combos -->
+    <div id="combos" class="cinema-tab-pane" style="display:none">
+      <div class="row g-3">
+        <div class="col-md-3 col-6"><div class="combo-card fade-in-up"><img src="https://images.unsplash.com/photo-1585647347384-2593bc35786b?w=200&q=80" class="combo-img" alt="Classic Combo"><div class="combo-name">Classic Combo</div><div style="font-size:.72rem;color:#888;margin:.3rem 0">Popcorn (Large) + Cold Drink</div><div class="combo-price">₹149</div></div></div>
+        <div class="col-md-3 col-6"><div class="combo-card fade-in-up"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200&q=80" class="combo-img" alt="Movie Feast"><div class="combo-name">Movie Feast</div><div style="font-size:.72rem;color:#888;margin:.3rem 0">Pizza + Popcorn + 2 Cold Drinks</div><div class="combo-price">₹299</div></div></div>
+        <div class="col-md-3 col-6"><div class="combo-card fade-in-up"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=200&q=80" class="combo-img" alt="Maharaj Special"><div class="combo-name">Maharaj Special</div><div style="font-size:.72rem;color:#888;margin:.3rem 0">Burger + Fries + Nachos + Drink</div><div class="combo-price">₹349</div></div></div>
+        <div class="col-md-3 col-6"><div class="combo-card fade-in-up"><img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=200&q=80" class="combo-img" alt="Family Pack"><div class="combo-name">Family Pack</div><div style="font-size:.72rem;color:#888;margin:.3rem 0">4 Popcorns + 4 Drinks + Fries</div><div class="combo-price">₹499</div></div></div>
+        <div class="col-md-3 col-6"><div class="combo-card fade-in-up"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=200&q=80" class="combo-img" alt="Sweet Deal"><div class="combo-name">Sweet Deal</div><div style="font-size:.72rem;color:#888;margin:.3rem 0">Popcorn + Ice Cream + Juice</div><div class="combo-price">₹179</div></div></div>
+        <div class="col-md-3 col-6"><div class="combo-card fade-in-up"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=200&q=80" class="combo-img" alt="Snack Party"><div class="combo-name">Snack Party</div><div style="font-size:.72rem;color:#888;margin:.3rem 0">Samosa + Momos + Cold Coffee</div><div class="combo-price">₹199</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESTAURANT SECTION ─── -->
+<section id="restaurant">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">🍽️ Royal Flavours</div>
+      <h2 class="section-title">Restaurant & Cafe</h2>
+      <div class="section-divider"></div>
+      <p style="color:#888;font-size:.85rem">Pure Veg & Non-Veg • Live Kitchen • Royal Ambiance • Home Delivery</p>
+    </div>
+
+    <!-- Menu Category Tabs -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4 menu-category-tabs" id="menuTabs">
+      <button class="nav-link active" onclick="filterMenu('all')">All Items</button>
+      <button class="nav-link" onclick="filterMenu('starters')">Starters</button>
+      <button class="nav-link" onclick="filterMenu('main')">Main Course</button>
+      <button class="nav-link" onclick="filterMenu('breads')">Breads</button>
+      <button class="nav-link" onclick="filterMenu('rice')">Rice & Biryani</button>
+      <button class="nav-link" onclick="filterMenu('drinks')">Drinks</button>
+      <button class="nav-link" onclick="filterMenu('desserts')">Desserts</button>
+    </div>
+
+    <div class="row g-2 mb-4" id="menuGrid">
+      <!-- Starters -->
+      <div class="col-md-6 col-12 menu-item" data-cat="starters">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=150&q=80" class="menu-item-img" alt="Raj Kachori Chaat"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Raj Kachori Chaat</div><div class="menu-item-desc">Crispy shell, yogurt, chutneys, sev, pomegranate</div></div><div class="menu-item-price">₹129</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="starters">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1599487405270-8e12eb7607ea?w=150&q=80" class="menu-item-img" alt="Chicken Tikka"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot nonveg"></span>Chicken Tikka</div><div class="menu-item-desc">Marinated chicken in tandoor, mint chutney</div></div><div class="menu-item-price">₹249</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="starters">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=150&q=80" class="menu-item-img" alt="Paneer Tikka"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Paneer Tikka</div><div class="menu-item-desc">Cottage cheese marinated in spices, grilled</div></div><div class="menu-item-price">₹199</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="starters">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=150&q=80" class="menu-item-img" alt="Dahi Bhalla"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Dahi Bhalla</div><div class="menu-item-desc">Soft lentil dumplings, chilled yogurt, tamarind</div></div><div class="menu-item-price">₹99</div></div>
+      </div>
+      <!-- Main Course -->
+      <div class="col-md-6 col-12 menu-item" data-cat="main">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1603894584373-5ac82b6ae398?w=150&q=80" class="menu-item-img" alt="Butter Chicken"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot nonveg"></span>Butter Chicken</div><div class="menu-item-desc">Slow-cooked chicken in creamy tomato gravy</div></div><div class="menu-item-price">₹289</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="main">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946cea?w=150&q=80" class="menu-item-img" alt="Shahi Paneer"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Shahi Paneer</div><div class="menu-item-desc">Cottage cheese in rich cashew & saffron gravy</div></div><div class="menu-item-price">₹219</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="main">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=150&q=80" class="menu-item-img" alt="Dal Makhani"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Dal Makhani</div><div class="menu-item-desc">Black lentils slow-cooked overnight, butter, cream</div></div><div class="menu-item-price">₹179</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="main">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=150&q=80" class="menu-item-img" alt="Mutton Rogan Josh"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot nonveg"></span>Mutton Rogan Josh</div><div class="menu-item-desc">Kashmiri spiced slow-cooked mutton</div></div><div class="menu-item-price">₹349</div></div>
+      </div>
+      <!-- Breads -->
+      <div class="col-md-6 col-12 menu-item" data-cat="breads">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=150&q=80" class="menu-item-img" alt="Butter Naan"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Butter Naan</div><div class="menu-item-desc">Soft leavened bread, butter-glazed</div></div><div class="menu-item-price">₹49</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="breads">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1604152135912-04a022e23696?w=150&q=80" class="menu-item-img" alt="Stuffed Paratha"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Stuffed Paratha</div><div class="menu-item-desc">Aloo / Gobi / Paneer, with butter & curd</div></div><div class="menu-item-price">₹79</div></div>
+      </div>
+      <!-- Rice -->
+      <div class="col-md-6 col-12 menu-item" data-cat="rice">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=150&q=80" class="menu-item-img" alt="Veg Biryani"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Veg Biryani</div><div class="menu-item-desc">Basmati rice, seasonal veggies, saffron, dum-cooked</div></div><div class="menu-item-price">₹199</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="rice">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1589302168068-964664d93cb0?w=150&q=80" class="menu-item-img" alt="Chicken Biryani"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot nonveg"></span>Chicken Biryani</div><div class="menu-item-desc">Tender chicken, fragrant basmati, dum style</div></div><div class="menu-item-price">₹279</div></div>
+      </div>
+      <!-- Drinks -->
+      <div class="col-md-6 col-12 menu-item" data-cat="drinks">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1596649299486-3cdeaafdff5a?w=150&q=80" class="menu-item-img" alt="Sweet Lassi"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Sweet Lassi</div><div class="menu-item-desc">Chilled yogurt drink, creamy & refreshing</div></div><div class="menu-item-price">₹69</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="drinks">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=150&q=80" class="menu-item-img" alt="Masala Chai"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Masala Chai</div><div class="menu-item-desc">Cardamom, ginger, spiced milk tea</div></div><div class="menu-item-price">₹39</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="drinks">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1623065422900-059598f82161?w=150&q=80" class="menu-item-img" alt="Mango Shake"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Mango Shake</div><div class="menu-item-desc">Fresh mango pulp, chilled milk, thick & sweet</div></div><div class="menu-item-price">₹89</div></div>
+      </div>
+      <!-- Desserts -->
+      <div class="col-md-6 col-12 menu-item" data-cat="desserts">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?w=150&q=80" class="menu-item-img" alt="Gulab Jamun"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Gulab Jamun</div><div class="menu-item-desc">Soft khoya dumplings in rose-flavored sugar syrup</div></div><div class="menu-item-price">₹79</div></div>
+      </div>
+      <div class="col-md-6 col-12 menu-item" data-cat="desserts">
+        <div class="menu-item-card fade-in-up"><img src="https://images.unsplash.com/photo-1605197136066-51270bcaebbb?w=150&q=80" class="menu-item-img" alt="Ras Malai"><div class="menu-item-info"><div class="menu-item-name"><span class="veg-dot veg"></span>Ras Malai</div><div class="menu-item-desc">Soft cottage cheese patties in saffron milk</div></div><div class="menu-item-price">₹99</div></div>
+      </div>
+    </div>
+
+    <!-- Table Reservation -->
+    <div class="row mt-5">
+      <div class="col-lg-6 mb-4">
+        <h4 style="font-family:'Cinzel Decorative',serif;color:var(--gold);margin-bottom:1.5rem;font-size:1rem">Reserve Your Table</h4>
+        <form class="contact-form" onsubmit="handleTableBooking(event)">
+          <div class="row g-3">
+            <div class="col-6">
+              <label>Your Name</label>
+              <input type="text" class="form-control" placeholder="Raj Kumar">
+            </div>
+            <div class="col-6">
+              <label>Phone Number</label>
+              <input type="tel" class="form-control" placeholder="9876543210">
+            </div>
+            <div class="col-6">
+              <label>Date</label>
+              <input type="date" class="form-control">
+            </div>
+            <div class="col-6">
+              <label>Time</label>
+              <select class="form-select">
+                <option>12:00 PM</option>
+                <option>1:00 PM</option>
+                <option>2:00 PM</option>
+                <option>7:00 PM</option>
+                <option>8:00 PM</option>
+                <option>9:00 PM</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label>Guests</label>
+              <select class="form-select">
+                <option>1-2 Guests</option>
+                <option>3-4 Guests</option>
+                <option>5-6 Guests</option>
+                <option>7+ Guests</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label>Occasion</label>
+              <select class="form-select">
+                <option>Regular Dining</option>
+                <option>Birthday</option>
+                <option>Anniversary</option>
+                <option>Business Lunch</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn-submit w-100">Confirm Reservation</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-6">
+        <h4 style="font-family:'Cinzel Decorative',serif;color:var(--gold);margin-bottom:1.5rem;font-size:1rem">Party Packages</h4>
+        <div class="row g-2">
+          <div class="col-6"><div class="package-card fade-in-up" style="padding:1.2rem; background: linear-gradient(to bottom, rgba(10,0,0,0.8), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1530103862676-de3c9de59f9e?w=500&q=80') center/cover">
+            <div class="package-icon" style="font-size:2rem">🎂</div>
+            <div class="package-name" style="font-size:.85rem">Birthday Party</div>
+            <div class="package-price" style="font-size:1.2rem">₹3,999<span>/table</span></div>
+            <ul class="package-features" style="font-size:.72rem"><li>Decorated Table</li><li>Cake & Candles</li><li>Special Menu</li><li>Photography</li></ul>
+          </div></div>
+          <div class="col-6"><div class="package-card featured fade-in-up" style="padding:1.2rem; background: linear-gradient(to bottom, rgba(10,0,0,0.8), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80') center/cover">
+            <div class="package-icon" style="font-size:2rem">💍</div>
+            <div class="package-name" style="font-size:.85rem">Anniversary</div>
+            <div class="package-price" style="font-size:1.2rem">₹4,999<span>/couple</span></div>
+            <ul class="package-features" style="font-size:.72rem"><li>Candle Dinner</li><li>Rose Décor</li><li>Chef Special</li><li>Champagne</li></ul>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BANQUET SECTION ─── -->
+<section id="banquet">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">🎉 Grand Celebrations</div>
+      <h2 class="section-title">Banquet Hall</h2>
+      <div class="section-divider"></div>
+      <p style="color:#888;font-size:.85rem">Capacity: 50–500 Guests • AC Hall • Sound System • Catering Available</p>
+    </div>
+
+    <!-- Hall Info -->
+    <div class="row g-3 mb-5">
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="qbook-card" style="cursor:default; background: linear-gradient(to bottom, rgba(204,28,28,0.3), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=500&q=80') center/cover;">
+          <div style="font-size:2.5rem;margin-bottom:.8rem">🏛️</div>
+          <div style="font-weight:700;color:var(--gold);font-size:1.5rem">3</div>
+          <div style="font-size:.8rem;color:#aaa">Hall Options</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="qbook-card" style="cursor:default; background: linear-gradient(to bottom, rgba(204,28,28,0.3), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1531058020387-3be344556be6?w=500&q=80') center/cover;">
+          <div style="font-size:2.5rem;margin-bottom:.8rem">👥</div>
+          <div style="font-weight:700;color:var(--gold);font-size:1.5rem">500+</div>
+          <div style="font-size:.8rem;color:#aaa">Max Capacity</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="qbook-card" style="cursor:default; background: linear-gradient(to bottom, rgba(204,28,28,0.3), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=500&q=80') center/cover;">
+          <div style="font-size:2.5rem;margin-bottom:.8rem">🎊</div>
+          <div style="font-weight:700;color:var(--gold);font-size:1.5rem">1200+</div>
+          <div style="font-size:.8rem;color:#aaa">Events Done</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="qbook-card" style="cursor:default; background: linear-gradient(to bottom, rgba(204,28,28,0.3), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1555244162-803834f70033?w=500&q=80') center/cover;">
+          <div style="font-size:2.5rem;margin-bottom:.8rem">⭐</div>
+          <div style="font-weight:700;color:var(--gold);font-size:1.5rem">4.8/5</div>
+          <div style="font-size:.8rem;color:#aaa">Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Packages -->
+    <div class="row g-3 mb-5">
+      <div class="col-md-4 fade-in-up">
+        <div class="package-card" style="background: linear-gradient(to bottom, rgba(10,0,0,0.8), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80') center/cover">
+          <div class="package-icon">💍</div>
+          <div class="package-name">Royal Wedding</div>
+          <div class="package-price">₹1,20,000<span>/event</span></div>
+          <ul class="package-features">
+            <li>Hall for 400+ guests</li>
+            <li>Full Catering (Veg/Non-Veg)</li>
+            <li>Floral Decoration</li>
+            <li>DJ & Sound System</li>
+            <li>Stage & Lighting Setup</li>
+            <li>Bridal Room</li>
+            <li>Parking for 100 Cars</li>
+          </ul>
+          <a href="javascript:void(0)" onclick="openBanquetModal()" class="btn-book w-100">Enquire Now</a>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="package-card featured" style="background: linear-gradient(to bottom, rgba(10,0,0,0.8), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1530103862676-de3c9de59f9e?w=500&q=80') center/cover">
+          <div class="package-icon">🎂</div>
+          <div class="package-name">Birthday Bash</div>
+          <div class="package-price">₹8,000<span>/event</span></div>
+          <ul class="package-features">
+            <li>Hall for 50-100 guests</li>
+            <li>Birthday Cake</li>
+            <li>Balloon Decoration</li>
+            <li>Snacks & Mocktails</li>
+            <li>DJ Music</li>
+            <li>Photographer</li>
+            <li>Return Gifts Option</li>
+          </ul>
+          <a href="javascript:void(0)" onclick="openBanquetModal()" class="btn-book w-100">Book Hall</a>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="package-card" style="background: linear-gradient(to bottom, rgba(10,0,0,0.8), rgba(0,0,0,0.95)), url('https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=500&q=80') center/cover">
+          <div class="package-icon">💼</div>
+          <div class="package-name">Corporate Event</div>
+          <div class="package-price">₹25,000<span>/day</span></div>
+          <ul class="package-features">
+            <li>Conference Hall (200 cap.)</li>
+            <li>AV & Projector Setup</li>
+            <li>High-speed WiFi</li>
+            <li>Tea/Coffee/Snacks</li>
+            <li>Lunch Buffet</li>
+            <li>Dedicated Host</li>
+            <li>Customizable Layout</li>
+          </ul>
+          <a href="javascript:void(0)" onclick="openBanquetModal()" class="btn-book w-100">Get Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <h4 style="font-family:'Cinzel Decorative',serif;color:var(--gold);text-align:center;margin-bottom:1.5rem;font-size:1rem">Banquet Booking Inquiry</h4>
+        <form class="contact-form" onsubmit="handleBanquetBooking(event)">
+          <div class="row g-3">
+            <div class="col-md-6"><label>Name</label><input type="text" class="form-control" placeholder="Your Name"></div>
+            <div class="col-md-6"><label>Phone</label><input type="tel" class="form-control" placeholder="9876543210"></div>
+            <div class="col-md-6"><label>Event Type</label>
+              <select class="form-select">
+                <option>Wedding / Engagement</option>
+                <option>Birthday Party</option>
+                <option>Corporate Event</option>
+                <option>Kitty Party</option>
+                <option>Pooja / Ceremony</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-md-6"><label>Event Date</label><input type="date" class="form-control"></div>
+            <div class="col-md-6"><label>Expected Guests</label>
+              <select class="form-select">
+                <option>50-100</option>
+                <option>100-200</option>
+                <option>200-350</option>
+                <option>350-500</option>
+                <option>500+</option>
+              </select>
+            </div>
+            <div class="col-md-6"><label>Budget Range</label>
+              <select class="form-select">
+                <option>₹10,000 - ₹25,000</option>
+                <option>₹25,000 - ₹50,000</option>
+                <option>₹50,000 - ₹1,00,000</option>
+                <option>₹1,00,000+</option>
+              </select>
+            </div>
+            <div class="col-12"><label>Special Requirements</label>
+              <textarea class="form-control" rows="3" placeholder="Theme, decoration preferences, catering requirements..."></textarea>
+            </div>
+            <div class="col-12 text-center"><button type="submit" class="btn-submit">Send Inquiry 🚀</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">📸 Moments & Memories</div>
+      <h2 class="section-title">Gallery</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in-up" style="background:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&q=80') center/cover;"><div class="gallery-overlay"><span class="gallery-overlay-text">Cinema Hall Interior</span></div></div>
+      <div class="gallery-item fade-in-up" style="background:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500&q=80') center/cover;"><div class="gallery-overlay"><span class="gallery-overlay-text">Dining Area</span></div></div>
+      <div class="gallery-item fade-in-up" style="background:url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80') center/cover;"><div class="gallery-overlay"><span class="gallery-overlay-text">Wedding Setup</span></div></div>
+      <div class="gallery-item fade-in-up" style="background:url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80') center/cover;"><div class="gallery-overlay"><span class="gallery-overlay-text">Chef's Signature</span></div></div>
+      <div class="gallery-item fade-in-up" style="background:url('https://images.unsplash.com/photo-1530103862676-de3c9de59f9e?w=500&q=80') center/cover;"><div class="gallery-overlay"><span class="gallery-overlay-text">Birthday Decor</span></div></div>
+      <div class="gallery-item fade-in-up" style="background:url('https://images.unsplash.com/photo-1585647347384-2593bc35786b?w=500&q=80') center/cover;"><div class="gallery-overlay"><span class="gallery-overlay-text">Cinema Snacks</span></div></div>
+      <div class="gallery-item fade-in-up" style="background:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=500&q=80') center/cover;"><div class="gallery-overlay"><span class="gallery-overlay-text">Reception Hall</span></div></div>
+      <div class="gallery-item fade-in-up" style="background:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=80') center/cover;"><div class="gallery-overlay"><span class="gallery-overlay-text">Cafe Corner</span></div></div>
+      <div class="gallery-item fade-in-up" style="background:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=500&q=80') center/cover;"><div class="gallery-overlay"><span class="gallery-overlay-text">Stage Events</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">🤔 Got Questions?</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row">
+      <div class="col-lg-8 mx-auto fade-in-up">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Is outside food allowed in the cinema or restaurant?</button></h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">No, outside food and beverages are strictly prohibited. We have a multi-cuisine restaurant and a well-stocked cinema food counter offering a wide variety of fresh, delicious options.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">What is the cancellation policy for movie tickets?</button></h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Movie tickets booked online can be cancelled up to 2 hours before the showtime with a 20% cancellation fee. Tickets cancelled within 2 hours of the show are non-refundable.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Do you provide custom decorations for banquet bookings?</button></h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes! We have an in-house event management team that can customize floral, balloon, and thematic decorations based on your exact preferences and budget.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Is parking available at the venue?</button></h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes, we provide secure, free valet parking facilities for up to 150 cars and two-wheelers exclusively for our guests.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ─── -->
+<section id="pricing">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">💰 Transparent Pricing</div>
+      <h2 class="section-title">Rates & Packages</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-in-up">
+        <div class="price-table">
+          <div class="price-table-header">🎬 Movie Tickets</div>
+          <div class="price-row"><span>Silver Class</span><span class="price-amt">₹100</span></div>
+          <div class="price-row"><span>Gold Class</span><span class="price-amt">₹150</span></div>
+          <div class="price-row"><span>Platinum Recliner</span><span class="price-amt">₹220</span></div>
+          <div class="price-row"><span>Couple Seat</span><span class="price-amt">₹400</span></div>
+          <div class="price-row"><span>Monday Special</span><span class="price-amt">₹99</span></div>
+          <div class="price-row"><span>Student Discount</span><span class="price-amt">₹80</span></div>
+          <div class="price-row"><span>Matinee (before 12 PM)</span><span class="price-amt">₹70</span></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="price-table">
+          <div class="price-table-header">🍽️ Restaurant Packages</div>
+          <div class="price-row"><span>Breakfast Thali</span><span class="price-amt">₹149</span></div>
+          <div class="price-row"><span>Lunch Thali (Veg)</span><span class="price-amt">₹199</span></div>
+          <div class="price-row"><span>Lunch Thali (Non-Veg)</span><span class="price-amt">₹279</span></div>
+          <div class="price-row"><span>Dinner Buffet (Veg)</span><span class="price-amt">₹349</span></div>
+          <div class="price-row"><span>Dinner Buffet (Non-Veg)</span><span class="price-amt">₹449</span></div>
+          <div class="price-row"><span>Family Pack (4 pax)</span><span class="price-amt">₹999</span></div>
+          <div class="price-row"><span>Sunday Brunch</span><span class="price-amt">₹499</span></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="price-table">
+          <div class="price-table-header">🎉 Banquet Packages</div>
+          <div class="price-row"><span>Small Hall (50 pax)</span><span class="price-amt">₹8,000</span></div>
+          <div class="price-row"><span>Medium Hall (150 pax)</span><span class="price-amt">₹20,000</span></div>
+          <div class="price-row"><span>Large Hall (300 pax)</span><span class="price-amt">₹45,000</span></div>
+          <div class="price-row"><span>Grand Hall (500 pax)</span><span class="price-amt">₹80,000</span></div>
+          <div class="price-row"><span>Catering (per plate)</span><span class="price-amt">₹350+</span></div>
+          <div class="price-row"><span>DJ + Sound</span><span class="price-amt">₹8,000</span></div>
+          <div class="price-row"><span>Decoration</span><span class="price-amt">₹5,000+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EVENT CALENDAR ─── -->
+<section id="events" style="padding:5rem 0;background:#060000">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">📅 Upcoming</div>
+      <h2 class="section-title">Event Calendar</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <div class="event-cal-item fade-in-up">
+          <div class="event-date-box"><div class="event-date-day">14</div><div class="event-date-month">Jun</div></div>
+          <div class="event-info-title">Grand Biryani Festival 🍛</div><div class="event-info-detail">Special chefs • 15+ biryani varieties • Live music</div>
+          <span class="event-type-badge badge-event">EVENT</span>
+        </div>
+        <div class="event-cal-item fade-in-up">
+          <div class="event-date-box"><div class="event-date-day">20</div><div class="event-date-month">Jun</div></div>
+          <div><div class="event-info-title">Maharana — Premiere Show 🎬</div><div class="event-info-detail">4K • Dolby Atmos • Special Advance Screening</div></div>
+          <span class="event-type-badge badge-cinema">CINEMA</span>
+        </div>
+        <div class="event-cal-item fade-in-up">
+          <div class="event-date-box"><div class="event-date-day">21</div><div class="event-date-month">Jun</div></div>
+          <div><div class="event-info-title">Father's Day Special 👨‍👧</div><div class="event-info-detail">30% off on all tables • Complimentary dessert for dads</div></div>
+          <span class="event-type-badge badge-party">PARTY</span>
+        </div>
+        <div class="event-cal-item fade-in-up">
+          <div class="event-date-box"><div class="event-date-day">29</div><div class="event-date-month">Jun</div></div>
+          <div><div class="event-info-title">Sangeet Night — Private Booking</div><div class="event-info-detail">Grand Hall — DJ, Full Décor, Catering for 350</div></div>
+          <span class="event-type-badge badge-party">BANQUET</span>
+        </div>
+        <div class="event-cal-item fade-in-up">
+          <div class="event-date-box"><div class="event-date-day">04</div><div class="event-date-month">Jul</div></div>
+          <div><div class="event-info-title">Samudra — Premiere 🌊</div><div class="event-info-detail">New Release • 4 Shows Daily • Online Booking Live</div></div>
+          <span class="event-type-badge badge-cinema">CINEMA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── REVIEWS ─── -->
+<section id="reviews">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">⭐ What People Say</div>
+      <h2 class="section-title">Customer Reviews</h2>
+      <div class="section-divider"></div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem">
+        <div style="font-size:2.5rem;font-weight:800;color:var(--gold)">4.8</div>
+        <div>
+          <div style="color:var(--gold);font-size:1.3rem">★★★★★</div>
+          <div style="font-size:.78rem;color:#888">Based on 2,400+ Google Reviews</div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4 fade-in-up">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Best cinema experience in Lucknow! The recliner seats are super comfortable and the sound system is incredible. Dal Makhani was outstanding. Will visit again!"</div>
+          <div class="d-flex align-items-center gap-2"><div class="avatar">RK</div><div><div class="review-author">Rahul Kumar</div><div class="review-date">June 2026 • Google Review</div></div></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Celebrated my daughter's birthday in their banquet hall. The decoration was royal, food was amazing and the staff was so cooperative. 10/10 experience!"</div>
+          <div class="d-flex align-items-center gap-2"><div class="avatar" style="background:linear-gradient(135deg,var(--gold),var(--red))">SP</div><div><div class="review-author">Sunita Pandey</div><div class="review-date">May 2026 • Google Review</div></div></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="review-card">
+          <div class="review-stars">★★★★☆</div>
+          <div class="review-text">"Had our company's annual event here. The AV setup was professional, catering was excellent. A bit pricey but totally worth it for the quality they deliver."</div>
+          <div class="d-flex align-items-center gap-2"><div class="avatar" style="background:linear-gradient(135deg,#1a6a9a,#0a3a5a)">AV</div><div><div class="review-author">Amit Verma</div><div class="review-date">April 2026 • Google Review</div></div></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"The Chicken Biryani here is absolutely divine! The restaurant ambiance is beautiful and staff is very welcoming. Feels like dining in a royal palace!"</div>
+          <div class="d-flex align-items-center gap-2"><div class="avatar" style="background:linear-gradient(135deg,#4a1a6a,#1a0a3a)">PS</div><div><div class="review-author">Priya Singh</div><div class="review-date">June 2026 • Zomato</div></div></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Got married here last month! The wedding package was comprehensive and the team handled everything beautifully. Our guests are still talking about the food!"</div>
+          <div class="d-flex align-items-center gap-2"><div class="avatar" style="background:linear-gradient(135deg,#6a3a1a,#3a1a0a)">NK</div><div><div class="review-author">Neha & Karan</div><div class="review-date">May 2026 • Google Review</div></div></div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Monday ₹99 movie offer is a steal! Great picture quality and the popcorn combo is tasty too. My entire family loves coming here every weekend!"</div>
+          <div class="d-flex align-items-center gap-2"><div class="avatar" style="background:linear-gradient(135deg,#1a4a1a,#0a2a0a)">MT</div><div><div class="review-author">Mohit Tiwari</div><div class="review-date">June 2026 • Google Review</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center mb-4 fade-in-up">
+      <div class="section-eyebrow">📞 Get In Touch</div>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value" style="font-size:.8rem">Hazratganj, Lucknow<br>Uttar Pradesh</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="contact-card">
+          <a href="tel:+919876543210" style="text-decoration:none">
+          <div class="contact-icon">📞</div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 98765 43210</div>
+          </a>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value" style="font-size:.78rem">info@chhotu<br>maharaj.com</div>
+        </div>
+      </div>
+      <div class="col-md-3 col-6 fade-in-up">
+        <div class="contact-card">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-label">Hours</div>
+          <div class="contact-value" style="font-size:.78rem">9 AM – 11 PM<br>All Days</div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6 fade-in-up">
+        <h4 style="font-family:'Cinzel Decorative',serif;color:var(--gold);margin-bottom:1.5rem;font-size:1rem">Send Us a Message</h4>
+        <form class="contact-form" onsubmit="handleContact(event)">
+          <div class="row g-3">
+            <div class="col-6"><label>Name</label><input type="text" class="form-control" placeholder="Your Name"></div>
+            <div class="col-6"><label>Phone</label><input type="tel" class="form-control" placeholder="9876543210"></div>
+            <div class="col-12"><label>Subject</label>
+              <select class="form-select">
+                <option>Movie Ticket Booking</option>
+                <option>Table Reservation</option>
+                <option>Banquet Inquiry</option>
+                <option>Feedback / Complaint</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-12"><label>Message</label>
+              <textarea class="form-control" rows="4" placeholder="Write your message..."></textarea>
+            </div>
+            <div class="col-12"><button type="submit" class="btn-submit w-100">Send Message 📩</button></div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-6 fade-in-up">
+        <div class="map-container" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80') center/cover;">
+          <div style="text-align:center">
+            <div style="font-size:3rem;margin-bottom:1rem">📍</div>
+            <div style="color:var(--gold);font-weight:600">Chhotu Maharaj®</div>
+            <div style="margin:.5rem 0">Hazratganj, Lucknow, UP</div>
+            <a href="https://maps.google.com" target="_blank" class="btn-book" style="display:inline-block;margin-top:.8rem">Open in Google Maps 🗺️</a>
+          </div>
+        </div>
+        <!-- WhatsApp CTA -->
+        <a href="https://wa.me/919876543210?text=Hello%20Chhotu%20Maharaj!%20I%20want%20to%20make%20a%20booking." target="_blank" 
+          style="display:flex;align-items:center;gap:1rem;background:linear-gradient(135deg,rgba(37,211,102,.15),rgba(0,0,0,.5));border:1px solid rgba(37,211,102,.3);border-radius:12px;padding:1rem;margin-top:1rem;text-decoration:none;transition:.3s"
+          onmouseenter="this.style.borderColor='#25D366'" onmouseleave="this.style.borderColor='rgba(37,211,102,.3)'">
+          <div style="font-size:2rem">💬</div>
+          <div><div style="font-weight:700;color:#25D366">Chat on WhatsApp</div><div style="font-size:.78rem;color:#888">Quick replies • Instant booking • 9 AM - 11 PM</div></div>
+          <div style="margin-left:auto;color:#25D366;font-size:1.2rem">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── NEWSLETTER ─── -->
+<div class="container">
+  <div class="newsletter-box fade-in-up">
+    <div class="newsletter-content">
+      <h3 style="font-family:'Cinzel Decorative',serif; color:var(--gold); margin-bottom:1rem; font-size:2rem;">Join the Royal Club</h3>
+      <p style="color:#ccc; font-size:.95rem; margin-bottom:2rem; max-width:600px; margin-inline:auto;">Subscribe to our newsletter to receive exclusive offers, early access to movie tickets, and special discounts on dining and banquet events directly in your inbox.</p>
+      <form class="d-flex justify-content-center" style="max-width:500px; margin:0 auto;" onsubmit="handleNewsletter(event)">
+        <input type="email" class="form-control newsletter-input" placeholder="Enter your email address" required>
+        <button type="submit" class="btn newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <img src="image/logo.png" alt="Logo" height="70" style="margin-bottom:1rem; border-radius:50%">
+        <div class="footer-logo">Chhotu Maharaj®</div>
+        <div class="footer-tagline">Cine Restaurant / Cafe</div>
+        <p style="color:#666;font-size:.78rem;margin-top:.8rem">Your one-stop destination for cinema, dining & celebrations. Experience the royalty!</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <h6>Quick Links</h6>
+        <a href="#cinema">Cinema Hall</a>
+        <a href="#restaurant">Restaurant</a>
+        <a href="#banquet">Banquet Hall</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+      <div class="col-md-3">
+        <h6>Services</h6>
+        <a href="#cinema">Online Ticket Booking</a>
+        <a href="#restaurant">Table Reservation</a>
+        <a href="#banquet">Wedding Packages</a>
+        <a href="#banquet">Birthday Packages</a>
+        <a href="#banquet">Corporate Events</a>
+      </div>
+      <div class="col-md-3">
+        <h6>Contact</h6>
+        <a href="tel:+919876543210"><i class="bi bi-telephone me-2"></i>+91 98765 43210</a>
+        <a href="tel:+910522123456"><i class="bi bi-telephone me-2"></i>0522-123456</a>
+        <a href="mailto:info@chhotmaharaj.com"><i class="bi bi-envelope me-2"></i>info@chhotmaharaj.com</a>
+        <a href="#"><i class="bi bi-geo-alt me-2"></i>Hazratganj, Lucknow</a>
+        <a href="https://wa.me/919876543210" target="_blank"><i class="bi bi-whatsapp me-2" style="color:#25D366"></i>WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Chhotu Maharaj® | Cine Restaurant / Cafe | All Rights Reserved | Lucknow, Uttar Pradesh
+    </div>
+  </div>
+</footer>
+
+<!-- ─── FLOATING BUTTONS ─── -->
+<div class="float-btns">
+  <a href="https://wa.me/919876543210" target="_blank" class="float-btn float-wa" title="WhatsApp">💬</a>
+  <a href="tel:+919876543210" class="float-btn float-call" title="Call Now"><i class="bi bi-telephone-fill" style="color:white"></i></a>
+  <a href="#hero" class="float-btn float-top" title="Back to Top"><i class="bi bi-arrow-up"></i></a>
+</div>
+
+<!-- ─── SEAT SELECTION MODAL ─── -->
+<div id="seatModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;overflow-y:auto;padding:20px 10px">
+  <div style="background:#111;border:1px solid rgba(255,215,0,.3);border-radius:16px;max-width:500px;margin:0 auto;padding:1.5rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;border-bottom:1px solid rgba(255,215,0,.2);padding-bottom:1rem">
+      <div>
+        <div style="font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:.9rem" id="seatModalMovieName">Movie Title</div>
+        <div style="font-size:.75rem;color:#888" id="seatModalShowTime">Show Time</div>
+      </div>
+      <button onclick="closeSeatModal()" style="background:none;border:none;color:var(--gold);font-size:1.5rem;cursor:pointer">✕</button>
+    </div>
+    <div class="screen-label">SCREEN</div>
+    <div class="screen-bar"></div>
+    <div id="seatMapContainer"></div>
+    <div class="seat-legend">
+      <div class="legend-item"><div class="legend-box" style="background:rgba(255,215,0,.2);border:1px solid var(--gold)"></div><span style="color:#aaa">Available</span></div>
+      <div class="legend-item"><div class="legend-box" style="background:var(--red)"></div><span style="color:#aaa">Selected</span></div>
+      <div class="legend-item"><div class="legend-box" style="background:#333"></div><span style="color:#aaa">Booked</span></div>
+      <div class="legend-item"><div class="legend-box" style="background:rgba(204,28,28,.2);border:1px solid var(--red)"></div><span style="color:#aaa">Premium</span></div>
+    </div>
+    <div style="text-align:center;margin:1rem 0">
+      <div style="font-size:.8rem;color:#aaa">Selected: <span id="selectedCount" style="color:var(--gold);font-weight:700">0</span> seat(s) — Total: <span id="totalPrice" style="color:var(--red-light);font-weight:700">₹0</span></div>
+    </div>
+    <button onclick="confirmBooking()" style="width:100%;background:linear-gradient(135deg,var(--red),var(--red-dark));border:2px solid var(--gold);color:white;padding:.7rem;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;transition:.3s" onmouseover="this.style.background='var(--gold)';this.style.color='black'" onmouseout="this.style.background='linear-gradient(135deg,var(--red),var(--red-dark))';this.style.color='white'">Confirm Booking 🎟</button>
+  </div>
+</div>
+
+<!-- ─── TABLE RESERVATION MODAL ─── -->
+<div id="tableModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;overflow-y:auto;padding:20px 10px">
+  <div style="background:#111;border:1px solid rgba(255,215,0,.3);border-radius:16px;max-width:500px;margin:10vh auto;padding:1.5rem;position:relative">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;border-bottom:1px solid rgba(255,215,0,.2);padding-bottom:1rem">
+      <div>
+        <div style="font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:1.2rem">Reserve a Table</div>
+        <div style="font-size:.75rem;color:#888">Royal Dining Experience</div>
+      </div>
+      <button onclick="closeTableModal()" style="background:none;border:none;color:var(--gold);font-size:1.5rem;cursor:pointer">✕</button>
+    </div>
+    <form class="contact-form" onsubmit="handleModalTableBooking(event)">
+      <div class="row g-3">
+        <div class="col-6">
+          <label>Your Name</label>
+          <input type="text" class="form-control" placeholder="Name" required>
+        </div>
+        <div class="col-6">
+          <label>Phone Number</label>
+          <input type="tel" class="form-control" placeholder="Phone" required>
+        </div>
+        <div class="col-6">
+          <label>Date</label>
+          <input type="date" class="form-control" required>
+        </div>
+        <div class="col-6">
+          <label>Time</label>
+          <select class="form-select"><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option></select>
+        </div>
+        <div class="col-6">
+          <label>Guests</label>
+          <select class="form-select"><option>1-2 Guests</option><option>3-4 Guests</option><option>5-6 Guests</option><option>7+ Guests</option></select>
+        </div>
+        <div class="col-6">
+          <label>Occasion</label>
+          <select class="form-select"><option>Regular Dining</option><option>Birthday</option><option>Anniversary</option><option>Business Lunch</option></select>
+        </div>
+        <div class="col-12 mt-4">
+          <button type="submit" style="width:100%;background:linear-gradient(135deg,var(--red),var(--red-dark));border:2px solid var(--gold);color:white;padding:.7rem;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;transition:.3s" onmouseover="this.style.background='var(--gold)';this.style.color='black'" onmouseout="this.style.background='linear-gradient(135deg,var(--red),var(--red-dark))';this.style.color='white'">Confirm Reservation 🍽️</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── BANQUET BOOKING MODAL ─── -->
+<div id="banquetModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;overflow-y:auto;padding:20px 10px">
+  <div style="background:#111;border:1px solid rgba(255,215,0,.3);border-radius:16px;max-width:600px;margin:5vh auto;padding:1.5rem;position:relative">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;border-bottom:1px solid rgba(255,215,0,.2);padding-bottom:1rem">
+      <div>
+        <div style="font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:1.2rem">Banquet Booking Inquiry</div>
+        <div style="font-size:.75rem;color:#888">Plan your grand celebration</div>
+      </div>
+      <button onclick="closeBanquetModal()" style="background:none;border:none;color:var(--gold);font-size:1.5rem;cursor:pointer">✕</button>
+    </div>
+    <form class="contact-form" onsubmit="handleModalBanquetBooking(event)">
+      <div class="row g-3">
+        <div class="col-md-6"><label>Name</label><input type="text" class="form-control" placeholder="Your Name" required></div>
+        <div class="col-md-6"><label>Phone</label><input type="tel" class="form-control" placeholder="Phone Number" required></div>
+        <div class="col-md-6"><label>Event Type</label>
+          <select class="form-select">
+            <option>Wedding / Engagement</option>
+            <option>Birthday Party</option>
+            <option>Corporate Event</option>
+            <option>Kitty Party</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="col-md-6"><label>Event Date</label><input type="date" class="form-control" required></div>
+        <div class="col-md-6"><label>Expected Guests</label>
+          <select class="form-select"><option>50-100</option><option>100-200</option><option>200-350</option><option>350-500</option><option>500+</option></select>
+        </div>
+        <div class="col-md-6"><label>Budget Range</label>
+          <select class="form-select"><option>₹10,000 - ₹25,000</option><option>₹25,000 - ₹50,000</option><option>₹50,000 - ₹1,00,000</option><option>₹1,00,000+</option></select>
+        </div>
+        <div class="col-12"><label>Special Requirements</label>
+          <textarea class="form-control" rows="2" placeholder="Theme, decoration preferences..."></textarea>
+        </div>
+        <div class="col-12 mt-4">
+          <button type="submit" style="width:100%;background:linear-gradient(135deg,var(--red),var(--red-dark));border:2px solid var(--gold);color:white;padding:.7rem;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;transition:.3s" onmouseover="this.style.background='var(--gold)';this.style.color='black'" onmouseout="this.style.background='linear-gradient(135deg,var(--red),var(--red-dark))';this.style.color='white'">Send Inquiry 🚀</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ─── TOAST ─── -->
+<div id="toastEl" style="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--red),var(--red-dark));border:1px solid var(--gold);color:white;padding:.7rem 1.5rem;border-radius:25px;font-size:.85rem;font-weight:600;z-index:99999;opacity:0;transition:opacity .3s;white-space:nowrap;pointer-events:none;text-align:center"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ─── HERO PARTICLES ───
+(function(){
+  const c = document.getElementById('particleContainer');
+  const colors = ['#CC1C1C','#FFD700','#FF6633','#FFAA00'];
+  for(let i=0;i<30;i++){
+    const p = document.createElement('div');
+    p.className='particle';
+    const size = Math.random()*8+3;
+    p.style.cssText=`width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};left:${Math.random()*100}%;animation-delay:${Math.random()*6}s;animation-duration:${Math.random()*4+5}s`;
+    c.appendChild(p);
+  }
+})();
+
+// ─── SCROLL ANIMATIONS ───
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.1});
+document.querySelectorAll('.fade-in-up,.scale-in').forEach(el=>observer.observe(el));
+
+// ─── NAVBAR SCROLL ───
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('mainNav');
+  nav.style.boxShadow = window.scrollY>50 ? '0 4px 30px rgba(0,0,0,.8)' : 'none';
+});
+
+// ─── CINEMA TABS ───
+document.querySelectorAll('#cinemaTabs .nav-link').forEach(tab=>{
+  tab.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelectorAll('#cinemaTabs .nav-link').forEach(t=>{
+      t.style.background='transparent';t.style.borderColor='rgba(255,215,0,.3)';t.style.color='#aaa';t.classList.remove('active');
+    });
+    tab.style.background='var(--red)';tab.style.borderColor='var(--gold)';tab.style.color='white';tab.classList.add('active');
+    document.querySelectorAll('.cinema-tab-pane').forEach(p=>p.style.display='none');
+    document.getElementById(tab.dataset.tab).style.display='block';
+  });
+});
+
+// ─── MENU FILTER ───
+function filterMenu(cat){
+  document.querySelectorAll('#menuTabs .nav-link').forEach(b=>{
+    b.classList.remove('active');
+    b.style.background='transparent';b.style.color='#aaa';
+  });
+  event.target.classList.add('active');
+  event.target.style.background='var(--red)';event.target.style.color='white';
+  document.querySelectorAll('.menu-item').forEach(item=>{
+    item.style.display = (cat==='all'||item.dataset.cat===cat) ? 'block' : 'none';
+  });
+}
+
+// ─── SEAT MODAL ───
+let selectedSeats = [];
+let currentMovie = '';
+function openSeatModal(movie, time){
+  currentMovie = movie;
+  selectedSeats = [];
+  document.getElementById('seatModalMovieName').textContent = movie;
+  document.getElementById('seatModalShowTime').textContent = time + ' — Hall 1 (Dolby)';
+  renderSeatMap();
+  document.getElementById('seatModal').style.display='block';
+  document.body.style.overflow='hidden';
+}
+function closeSeatModal(){
+  document.getElementById('seatModal').style.display='none';
+  document.body.style.overflow='';
+}
+function renderSeatMap(){
+  const container = document.getElementById('seatMapContainer');
+  const rows = ['A','B','C','D','E','F','G','H'];
+  const seatsPerRow = 10;
+  const bookedSeats = ['A3','A7','B2','B8','C5','D1','D9','E4','F6','G3','H1','H8'];
+  const premiumRows = ['G','H'];
+  let html = '';
+  rows.forEach(row=>{
+    html+=`<div class="seat-row"><div style="width:16px;font-size:.65rem;color:var(--gold);font-weight:700">${row}</div>`;
+    for(let s=1;s<=seatsPerRow;s++){
+      const id=`${row}${s}`;
+      const isBooked=bookedSeats.includes(id);
+      const isPremium=premiumRows.includes(row);
+      let cls=isBooked?'seat booked':(isPremium?'seat premium':'seat available');
+      html+=`<button class="${cls}" id="seat-${id}" onclick="toggleSeat('${id}',${isPremium?200:130})" ${isBooked?'disabled':''}>${s}</button>`;
+    }
+    html+=`</div>`;
+  });
+  container.innerHTML=html;
+  updateSeatInfo();
+}
+function toggleSeat(id,price){
+  const btn=document.getElementById('seat-'+id);
+  const idx=selectedSeats.findIndex(s=>s.id===id);
+  if(idx>-1){
+    selectedSeats.splice(idx,1);
+    btn.className=btn.classList.contains('premium')||price>130?'seat premium':'seat available';
+  } else {
+    if(selectedSeats.length>=8){showToast('Max 8 seats per booking!');return;}
+    selectedSeats.push({id,price});
+    btn.className='seat selected';
+  }
+  updateSeatInfo();
+}
+function updateSeatInfo(){
+  document.getElementById('selectedCount').textContent=selectedSeats.length;
+  document.getElementById('totalPrice').textContent='₹'+selectedSeats.reduce((a,s)=>a+s.price,0);
+}
+function confirmBooking(){
+  if(selectedSeats.length===0){showToast('Please select at least one seat!');return;}
+  const total=selectedSeats.reduce((a,s)=>a+s.price,0);
+  closeSeatModal();
+  showToast(`✅ Booking Confirmed! ${selectedSeats.length} seat(s) — ₹${total}`);
+}
+
+// ─── FORMS ───
+function handleTableBooking(e){e.preventDefault();showToast('✅ Table Reserved! We\'ll call to confirm.');}
+function handleModalTableBooking(e){e.preventDefault();closeTableModal();showToast('✅ Table Reserved! We\'ll call to confirm.');}
+function openTableModal(){document.getElementById('tableModal').style.display='block';document.body.style.overflow='hidden';}
+function closeTableModal(){document.getElementById('tableModal').style.display='none';document.body.style.overflow='';}
+function openBanquetModal(){document.getElementById('banquetModal').style.display='block';document.body.style.overflow='hidden';}
+function closeBanquetModal(){document.getElementById('banquetModal').style.display='none';document.body.style.overflow='';}
+function handleModalBanquetBooking(e){e.preventDefault();closeBanquetModal();showToast('📩 Inquiry Sent! Our team will contact you soon.');}
+function handleBanquetBooking(e){e.preventDefault();showToast('📩 Inquiry Sent! Our team will contact you soon.');}
+function handleContact(e){e.preventDefault();showToast('✉️ Message Sent! We\'ll reply within 2 hours.');}
+function handleNewsletter(e){e.preventDefault();showToast('🎉 Thank you for subscribing to the Royal Club!');e.target.reset();}
+function showNotifyModal(){showToast('🔔 You\'ll be notified when advance booking opens!');}
+
+// ─── TOAST ───
+function showToast(msg){
+  const t=document.getElementById('toastEl');
+  t.textContent=msg;t.style.opacity='1';
+  setTimeout(()=>t.style.opacity='0',3500);
+}
+
+// ─── ADD 36px MARGIN FOR TICKER ───
+document.querySelector('#hero').style.paddingTop='126px';
+document.body.style.paddingTop='112px';
+
+// ─── SMOOTH ACTIVE NAV ───
+const sections=['about','cinema','restaurant','banquet','gallery','pricing','events','faq','reviews','contact'];
+window.addEventListener('scroll',()=>{
+  const pos=window.scrollY+120;
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    const link=document.querySelector(`#mainNav .nav-link[href="#${id}"]`);
+    if(!link)return;
+    if(pos>=el.offsetTop && pos<el.offsetTop+el.offsetHeight){
+      link.style.color='var(--gold)';
+    } else {
+      link.style.color='';
+    }
+  });
+});
+</script>
+</body>
+</html>
